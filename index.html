@@ -4,86 +4,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUMORA | Premium Creator Platform</title>
+<title>LUMORA — Creator Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08070c;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292033}
-.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:#bd72ff}
-button{background:#a64cff;color:white;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:110px 20px 90px;background:radial-gradient(ellipse at center,#32134d 0%,#08070c 70%)}
-.hero h1{font-size:clamp(42px,8vw,76px);margin:0 0 22px}
-.hero h1 span{color:#bd72ff}
-.hero p{color:#c1b8cc;font-size:18px;line-height:1.7;max-width:570px;margin:0 auto 32px}
-section{padding:65px 7%}
-h2{text-align:center;font-size:30px;margin-bottom:38px}
-.creators{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-.creator{background:#17131e;border:1px solid #392749;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:22px}
-.photo{height:190px;background:linear-gradient(145deg,#642b91,#17131e);display:flex;align-items:center;justify-content:center;font-size:55px;color:#e0baff}
-.creator h3{margin:20px 0 7px}
-.creator p{color:#aaa;font-size:14px}
-.join{text-align:center;background:#171020;padding:70px 20px}
-footer{text-align:center;color:#777;padding:28px;font-size:13px}
-@media(max-width:600px){.hero{padding:80px 20px}.hero p{font-size:16px}}
+body{margin:0;background:#09080d;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25202f}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px;color:#a879ff}
+button{background:#985cff;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#8140ef}
+.hero{text-align:center;padding:75px 20px 45px}
+h1{font-size:clamp(38px,8vw,68px);margin:0 0 18px}
+h1 span{color:#a879ff}
+.hero p{color:#aaa;font-size:17px;line-height:1.6}
+.panel{max-width:430px;margin:25px auto 70px;background:#14111c;border:1px solid #30253f;border-radius:15px;padding:27px}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs button{flex:1;background:#292333}
+.tabs button.active{background:#985cff}
+input{width:100%;padding:14px;margin:8px 0;background:#09080d;border:1px solid #393044;border-radius:8px;color:white;font-size:15px}
+.panel h2{margin-top:0}
+#message{font-size:14px;color:#c5a5ff;line-height:1.5;margin-top:15px}
+#account{display:none}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #25202f}
+.small{color:#999;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">LUMORA</div>
-<button onclick="toggleLanguage()" id="language">EN</button>
+<button onclick="showAuth()">Join now</button>
 </header>
 
-<div class="hero">
-<h1 id="headline">Descubre un mundo <span>exclusivo</span></h1>
-<p id="description">Conecta con creadores, descubre contenido único y disfruta de una experiencia premium.</p>
-<button id="explore" onclick="document.getElementById('creators').scrollIntoView({behavior:'smooth'})">Descubrir creadores</button>
-</div>
-
-<section id="creators">
-<h2 id="title">Creadores destacados</h2>
-<div class="creators">
-<div class="creator">
-<div class="photo">✦</div>
-<h3>Creator One</h3>
-<p id="text1">Contenido exclusivo</p>
-</div>
-<div class="creator">
-<div class="photo">✧</div>
-<h3>Creator Two</h3>
-<p id="text2">Una experiencia diferente</p>
-</div>
-<div class="creator">
-<div class="photo">◆</div>
-<h3>Creator Three</h3>
-<p id="text3">Descubre más</p>
-</div>
-</div>
+<section class="hero">
+<h1>Where creators<br><span>shine brighter.</span></h1>
+<p>Una nueva forma de conectar creadores y comunidades.<br>
+A new way to connect creators and communities.</p>
 </section>
 
-<div class="join">
-<h2 id="joinTitle">Tu experiencia empieza aquí</h2>
-<p id="joinText">Únete a la nueva generación de creadores.</p>
-<button id="joinButton" onclick="alert('¡Próximamente en LUMORA!')">Únete a LUMORA</button>
+<section class="panel" id="auth">
+<div class="tabs">
+<button id="registerTab" class="active" onclick="setMode('register')">Registro</button>
+<button id="loginTab" onclick="setMode('login')">Entrar</button>
 </div>
 
-<footer>© 2026 LUMORA · Premium Creator Platform</footer>
+<h2 id="formTitle">Crear cuenta</h2>
+
+<form id="authForm">
+<div id="usernameField">
+<input id="username" type="text" placeholder="Nombre de usuario" required>
+</div>
+<input id="email" type="email" placeholder="Correo electrónico" required>
+<input id="password" type="password" placeholder="Contraseña (mínimo 6 caracteres)" minlength="6" required>
+<button id="submitButton" type="submit" style="width:100%">Crear cuenta</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="panel" id="account">
+<h2>Bienvenido a LUMORA</h2>
+<p id="welcome"></p>
+<p class="small">Tu sesión está iniciada.</p>
+<button onclick="logout()" style="width:100%">Cerrar sesión</button>
+</section>
+
+<footer>© 2026 LUMORA · Creator Platform</footer>
 
 <script>
-let english=false;
-function toggleLanguage(){
-english=!english;
-document.getElementById('language').textContent=english?'ES':'EN';
-document.getElementById('headline').innerHTML=english?'Discover an <span>exclusive</span> world':'Descubre un mundo <span>exclusivo</span>';
-document.getElementById('description').textContent=english?'Connect with creators, discover unique content and enjoy a premium experience.':'Conecta con creadores, descubre contenido único y disfruta de una experiencia premium.';
-document.getElementById('explore').textContent=english?'Discover creators':'Descubrir creadores';
-document.getElementById('title').textContent=english?'Featured creators':'Creadores destacados';
-document.getElementById('text1').textContent=english?'Exclusive content':'Contenido exclusivo';
-document.getElementById('text2').textContent=english?'A different experience':'Una experiencia diferente';
-document.getElementById('text3').textContent=english?'Discover more':'Descubre más';
-document.getElementById('joinTitle').textContent=english?'Your experience starts here':'Tu experiencia empieza aquí';
-document.getElementById('joinText').textContent=english?'Join the next generation of creators.':'Únete a la nueva generación de creadores.';
-document.getElementById('joinButton').textContent=english?'Join LUMORA':'Únete a LUMORA';
+const SUPABASE_URL = "https://cpqxskujujxntxzvtwch.supabase.co";
+const SUPABASE_KEY = "sb_publishable_i9zrTYvVrauezimzo1xBRw_fMQ1dbCn";
+
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let mode = "register";
+
+function setMode(value){
+ mode = value;
+ document.getElementById("registerTab").classList.toggle("active",value==="register");
+ document.getElementById("loginTab").classList.toggle("active",value==="login");
+ document.getElementById("usernameField").style.display=value==="register"?"block":"none";
+ document.getElementById("username").required=value==="register";
+ document.getElementById("formTitle").textContent=value==="register"?"Crear cuenta":"Iniciar sesión";
+ document.getElementById("submitButton").textContent=value==="register"?"Crear cuenta":"Entrar";
+ document.getElementById("message").textContent="";
 }
+
+function showAuth(){
+ document.getElementById("auth").scrollIntoView({behavior:"smooth"});
+}
+
+function message(text){
+ document.getElementById("message").textContent=text;
+}
+
+async function ensureProfile(user, username){
+ const {data,error} = await client
+  .from("Profiles")
+  .select("id")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(error) throw error;
+
+ if(!data){
+  const name = username || user.user_metadata?.username || user.email.split("@")[0];
+  const {error:insertError} = await client
+   .from("Profiles")
+   .insert({
+    id:user.id,
+    username:name,
+    full_name:name,
+    role:"user"
+   });
+  if(insertError) throw insertError;
+ }
+}
+
+document.getElementById("authForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const username=document.getElementById("username").value.trim();
+ const button=document.getElementById("submitButton");
+
+ button.disabled=true;
+ button.textContent="Un momento...";
+ message("");
+
+ try{
+  if(mode==="register"){
+   const {data,error}=await client.auth.signUp({
+    email,
+    password,
+    options:{data:{username}}
+   });
+   if(error) throw error;
+
+   if(data.session && data.user){
+    await ensureProfile(data.user,username);
+    showAccount(data.user);
+   }else{
+    message("Cuenta creada. Revisa tu correo y confirma tu dirección. Después podrás iniciar sesión.");
+   }
+  }else{
+   const {data,error}=await client.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   await ensureProfile(data.user);
+   showAccount(data.user);
+  }
+ }catch(error){
+  message("No se pudo completar la operación: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent=mode==="register"?"Crear cuenta":"Entrar";
+ }
+});
+
+function showAccount(user){
+ document.getElementById("auth").style.display="none";
+ document.getElementById("account").style.display="block";
+ document.getElementById("welcome").textContent="Has entrado como "+user.email;
+}
+
+async function logout(){
+ await client.auth.signOut();
+ document.getElementById("account").style.display="none";
+ document.getElementById("auth").style.display="block";
+ setMode("login");
+}
+
+client.auth.getSession().then(async ({data})=>{
+ if(data.session){
+  showAccount(data.session.user);
+ }
+});
 </script>
 </body>
 </html>
