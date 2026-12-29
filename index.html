@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMORA | Premium Creator Platform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08070c;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292033}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:#bd72ff}
+button{background:#a64cff;color:white;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:110px 20px 90px;background:radial-gradient(ellipse at center,#32134d 0%,#08070c 70%)}
+.hero h1{font-size:clamp(42px,8vw,76px);margin:0 0 22px}
+.hero h1 span{color:#bd72ff}
+.hero p{color:#c1b8cc;font-size:18px;line-height:1.7;max-width:570px;margin:0 auto 32px}
+section{padding:65px 7%}
+h2{text-align:center;font-size:30px;margin-bottom:38px}
+.creators{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.creator{background:#17131e;border:1px solid #392749;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:22px}
+.photo{height:190px;background:linear-gradient(145deg,#642b91,#17131e);display:flex;align-items:center;justify-content:center;font-size:55px;color:#e0baff}
+.creator h3{margin:20px 0 7px}
+.creator p{color:#aaa;font-size:14px}
+.join{text-align:center;background:#171020;padding:70px 20px}
+footer{text-align:center;color:#777;padding:28px;font-size:13px}
+@media(max-width:600px){.hero{padding:80px 20px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LUMORA</div>
+<button onclick="toggleLanguage()" id="language">EN</button>
+</header>
+
+<div class="hero">
+<h1 id="headline">Descubre un mundo <span>exclusivo</span></h1>
+<p id="description">Conecta con creadores, descubre contenido único y disfruta de una experiencia premium.</p>
+<button id="explore" onclick="document.getElementById('creators').scrollIntoView({behavior:'smooth'})">Descubrir creadores</button>
+</div>
+
+<section id="creators">
+<h2 id="title">Creadores destacados</h2>
+<div class="creators">
+<div class="creator">
+<div class="photo">✦</div>
+<h3>Creator One</h3>
+<p id="text1">Contenido exclusivo</p>
+</div>
+<div class="creator">
+<div class="photo">✧</div>
+<h3>Creator Two</h3>
+<p id="text2">Una experiencia diferente</p>
+</div>
+<div class="creator">
+<div class="photo">◆</div>
+<h3>Creator Three</h3>
+<p id="text3">Descubre más</p>
+</div>
+</div>
+</section>
+
+<div class="join">
+<h2 id="joinTitle">Tu experiencia empieza aquí</h2>
+<p id="joinText">Únete a la nueva generación de creadores.</p>
+<button id="joinButton" onclick="alert('¡Próximamente en LUMORA!')">Únete a LUMORA</button>
+</div>
+
+<footer>© 2026 LUMORA · Premium Creator Platform</footer>
+
+<script>
+let english=false;
+function toggleLanguage(){
+english=!english;
+document.getElementById('language').textContent=english?'ES':'EN';
+document.getElementById('headline').innerHTML=english?'Discover an <span>exclusive</span> world':'Descubre un mundo <span>exclusivo</span>';
+document.getElementById('description').textContent=english?'Connect with creators, discover unique content and enjoy a premium experience.':'Conecta con creadores, descubre contenido único y disfruta de una experiencia premium.';
+document.getElementById('explore').textContent=english?'Discover creators':'Descubrir creadores';
+document.getElementById('title').textContent=english?'Featured creators':'Creadores destacados';
+document.getElementById('text1').textContent=english?'Exclusive content':'Contenido exclusivo';
+document.getElementById('text2').textContent=english?'A different experience':'Una experiencia diferente';
+document.getElementById('text3').textContent=english?'Discover more':'Descubre más';
+document.getElementById('joinTitle').textContent=english?'Your experience starts here':'Tu experiencia empieza aquí';
+document.getElementById('joinText').textContent=english?'Join the next generation of creators.':'Únete a la nueva generación de creadores.';
+document.getElementById('joinButton').textContent=english?'Join LUMORA':'Únete a LUMORA';
+}
+</script>
+</body>
+</html>
